@@ -8,7 +8,7 @@
   "homepage": "https://github.com/alirezarezvani/claude-skills",
   "repository": "https://github.com/alirezarezvani/claude-skills",
   "metadata": {
-    "description": "355 production-ready skills across 18 domains (engineering, engineering-core, marketing, product, c-level, compliance-os, project management, RA/QM, business growth, finance, productivity, marketing top-level, research, research-ops, business-operations, commercial, markdown-html, loop-library, plus standards). 602 Python tools, 731 reference guides, 99 agents (cs-* + personas), 109 slash commands across 83 marketplace plugins. v2.11.1 turns product-team and project-management into agent-harness domains: fork-orchestrators with deterministic goal routers, a Jira MCP snapshot bridge (Kanban flow metrics + Monte Carlo forecasting), a delegation-governance loop gate, a continuous-discovery cadence tracker, and an Opportunity Solution Tree linter, with /cs:pm and /cs:product command families. v2.10.3 completes the markdown-html domain with md-slides — slide-deck converter (arrow-key / Space / PgDn / Home/End / P keyboard navigation + presenter mode with split-view clock + speaker notes + next-slide preview + URL-hash deep linking like #3 for direct slide jumps + @media print page-per-slide for browser-native PDF export). Reuses md-document's markdown parser; vanilla JS only (no framework runtime); Prism.js opt-in via --syntax. Joins md-review (v2.10.2 code-review converter), md-document (v2.10.1 long-form converter), and the v2.10.0 foundation (orchestrator + design-system). Compatible with Claude Code, Codex CLI, Gemini CLI, Cursor, OpenClaw, Hermes Agent, Mistral Vibe, and 5 more coding agents.",
+    "description": "358 production-ready skills across 18 domains (engineering, engineering-core, marketing, product, c-level, compliance-os, project management, RA/QM, business growth, finance, productivity, marketing top-level, research, research-ops, business-operations, commercial, markdown-html, loop-library, plus standards). 605 Python tools, 734 reference guides, 100 agents (cs-* + personas), 111 slash commands across 84 marketplace plugins. Newest: fable-skill (productivity) — the Fable 5 Playbook: capture a frontier model's Reasoning / Workflows / Prompts / Deliverables into a portable, model-agnostic playbook any model can reference. v2.11.1 turns product-team and project-management into agent-harness domains: fork-orchestrators with deterministic goal routers, a Jira MCP snapshot bridge (Kanban flow metrics + Monte Carlo forecasting), a delegation-governance loop gate, a continuous-discovery cadence tracker, and an Opportunity Solution Tree linter, with /cs:pm and /cs:product command families. v2.10.3 completes the markdown-html domain with md-slides — slide-deck converter (arrow-key / Space / PgDn / Home/End / P keyboard navigation + presenter mode with split-view clock + speaker notes + next-slide preview + URL-hash deep linking like #3 for direct slide jumps + @media print page-per-slide for browser-native PDF export). Reuses md-document's markdown parser; vanilla JS only (no framework runtime); Prism.js opt-in via --syntax. Joins md-review (v2.10.2 code-review converter), md-document (v2.10.1 long-form converter), and the v2.10.0 foundation (orchestrator + design-system). Compatible with Claude Code, Codex CLI, Gemini CLI, Cursor, OpenClaw, Hermes Agent, Mistral Vibe, and 5 more coding agents.",
     "version": "2.11.1"
   },
   "plugins": [
@@ -1108,6 +1108,26 @@
         "adversarial-panel",
         "go-no-go",
         "anti-sycophancy",
+        "productivity"
+      ],
+      "category": "productivity"
+    },
+    {
+      "name": "fable-skill",
+      "source": "./productivity/fable-skill",
+      "description": "The Fable 5 Playbook — capture a frontier model's best habits (Reasoning, Workflows, Prompts, Deliverables) into a portable, model-agnostic playbook any model can reference (Opus, Sonnet, Haiku, GPT, Codex, Gemini). 'The model is rented. The playbook is yours.' Ships a playbook scaffolder, a deterministic session miner (verification/confidence language, numbered step runs, prompt fences, deliverable shapes), and a portability linter (model-agnostic wording, When/Pattern/Example entry contract, confidence rubric, secret scan, staleness). Concept from @askrajgpt on TikTok; independently implemented.",
+      "version": "2.11.1",
+      "author": {
+        "name": "Alireza Rezvani"
+      },
+      "keywords": [
+        "fable",
+        "playbook",
+        "prompt-portability",
+        "reasoning-capture",
+        "model-agnostic",
+        "confidence-scoring",
+        "prompt-engineering",
         "productivity"
       ],
       "category": "productivity"

@@ -1,0 +1,19 @@
+{
+  "name": "fable-skill",
+  "description": "The Fable 5 Playbook — capture a frontier model's best habits (Reasoning, Workflows, Prompts, Deliverables) into a portable playbook document set that ANY model (Opus, Sonnet, Haiku, GPT, Codex, Gemini) can reference, so your system keeps the habits long after access to the top-tier model changes or gets expensive. 'The model is rented. The playbook is yours.' Ships a playbook scaffolder, a deterministic session miner that classifies transcript excerpts into the four pillars, and a portability linter (model-agnostic wording, entry contract, confidence rubric, secret scan, staleness). All stdlib, no LLM calls.",
+  "version": "2.11.1",
+  "author": {
+    "name": "Alireza Rezvani",
+    "url": "https://alirezarezvani.com"
+  },
+  "homepage": "https://github.com/alirezarezvani/claude-skills/tree/main/productivity/fable-skill",
+  "repository": "https://github.com/alirezarezvani/claude-skills",
+  "license": "MIT",
+  "skills": [
+    "./skills/fable-skill"
+  ],
+  "attribution": {
+    "concept": "The 'Fable 5 Playbook' — capture a frontier model's Reasoning / Workflows / Prompts / Deliverables so other models can reference them. Raj (@askrajgpt) on TikTok, 2026-07-04: https://www.tiktok.com/t/ZTS9nnXwE/",
+    "note": "Inspired-by skill. The creator distributes his own playbook document via DM; this skill independently implements the methodology described in the video (the four pillars, verification habits, lookup habits, confidence scoring, cross-model referencing). Not affiliated with or endorsed by @askrajgpt."
+  }
+}
