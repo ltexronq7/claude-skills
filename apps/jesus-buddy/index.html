@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jesus Buddy — Bring It to the Word</title>
+<meta name="description" content="Bring your situation to the Word. NKJV-anchored biblical guidance, a full KJV Bible offline, and a weekly rally verse for your group.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1A2A4A">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Jesus Buddy">
+<style>
+  :root {
+    --navy: #1A2A4A; --navy2: #1F3864; --gold: #C9A84C; --gold-dk: #B8860B;
+    --red: #8B0000; --green: #1F5E3D; --ivory: #FAF7F0; --paper: #FFFFFF;
+    --gray: #6B6B6B; --line: #E5DFD2; --amber: #9A6A00;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--ivory); color: var(--navy);
+    font-family: Georgia, 'Times New Roman', serif; font-size: 16px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 700px; margin: 0 auto; padding: 28px 16px 90px; }
+  header { text-align: center; }
+  .brand { font-size: 12px; letter-spacing: .25em; color: var(--gold-dk); font-weight: 700; }
+  h1 { font-size: 30px; margin: 6px 0 2px; }
+  .sub { font-style: italic; color: var(--gray); font-size: 14px; }
+  .hr-gold { border-bottom: 2px solid var(--gold); width: 110px; margin: 16px auto 0; }
+  .tabs { display: flex; justify-content: center; gap: 8px; margin: 22px 0 24px; flex-wrap: wrap; }
+  .tab {
+    font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+    padding: 9px 16px; border-radius: 3px; background: transparent;
+    color: var(--navy2); border: 1.5px solid var(--line);
+  }
+  .tab.on { background: var(--navy); color: var(--ivory); border-color: var(--navy); }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 22px; margin-bottom: 20px; }
+  .eyebrow {
+    font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--gold-dk); font-weight: 700; margin-bottom: 4px;
+  }
+  .rule { border-bottom: 1.5px solid var(--gold); margin: 4px 0 12px; }
+  .rule.navy { border-color: var(--navy2); } .rule.red { border-color: var(--red); }
+  .rule.green { border-color: var(--green); } .rule.amber { border-color: var(--amber); }
+  textarea, input[type=text] {
+    width: 100%; font-family: inherit; font-size: 15px; line-height: 1.6; padding: 13px;
+    border: 1px solid var(--line); border-radius: 3px; background: var(--ivory);
+    color: var(--navy); outline: none; resize: vertical;
+  }
+  textarea:focus, input:focus { border-color: var(--gold); }
+  .btn {
+    font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer;
+    padding: 12px 20px; border-radius: 3px; background: var(--navy);
+    color: var(--ivory); border: 1.5px solid var(--navy); text-decoration: none; display: inline-block;
+  }
+  .btn.ghost { background: transparent; color: var(--navy); }
+  .btn:disabled { opacity: .5; cursor: default; }
+  .btn:focus-visible, .tab:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .verse { font-style: italic; color: var(--navy); }
+  .verse.red { color: var(--red); }
+  .ref { font-weight: 700; color: var(--navy2); white-space: nowrap; }
+  .apply { font-style: italic; color: var(--gray); font-size: 14px; margin-top: 3px; }
+  .section { margin-top: 24px; }
+  .muted { color: var(--gray); font-size: 13px; font-style: italic; }
+  .offline-badge {
+    display: none; text-align: center; font-size: 12px; color: var(--paper);
+    background: var(--navy2); padding: 6px; letter-spacing: .1em;
+  }
+  body.offline .offline-badge { display: block; }
+  .heavy-box { background: #FBF3F3; border: 1.5px solid var(--red); border-radius: 4px; padding: 18px; margin-top: 26px; }
+  .calm-box { background: var(--ivory); border: 1.5px solid var(--line); border-radius: 4px; padding: 18px; margin-top: 26px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+  .grid.ch { grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); }
+  .cell {
+    font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; text-align: center;
+    padding: 12px 6px; border-radius: 3px; background: var(--paper);
+    color: var(--navy2); border: 1px solid var(--line);
+  }
+  .cell:hover { border-color: var(--gold); }
+  .vnum { font-size: 11px; font-weight: 700; color: var(--gold-dk); vertical-align: super; margin-right: 3px; }
+  .bible-verse { margin: 0 0 10px; }
+  .crumb { font-size: 13px; margin-bottom: 14px; }
+  .crumb a { color: var(--navy2); font-weight: 700; cursor: pointer; text-decoration: underline; }
+  .footer { text-align: center; margin-top: 40px; font-size: 12px; color: var(--gray); font-style: italic; }
+  .spin { display: inline-block; animation: pulse 1.4s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{opacity:.35} 50%{opacity:1} }
+  @media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
+  .qnum { font-weight: 700; color: var(--gold-dk); }
+  .install-tip { font-size: 13px; color: var(--gray); text-align: center; margin-top: 10px; font-style: italic; }
+  .weekly-text { font-size: 20px; font-style: italic; line-height: 1.6; margin: 12px 0 4px; }
+</style>
+</head>
+<body>
+<div class="offline-badge">† OFFLINE — THE WORD IS STILL WITH YOU †</div>
+<div class="wrap">
+  <header>
+    <div class="brand">† JESUS BUDDY †</div>
+    <h1>Bring It to the Word</h1>
+    <div class="sub">&ldquo;Your word is a lamp to my feet and a light to my path.&rdquo; — Psalm 119:105</div>
+    <div class="hr-gold"></div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab on" data-tab="bring" role="tab">Bring It</button>
+    <button class="tab" data-tab="bible" role="tab">The Word</button>
+    <button class="tab" data-tab="weekly" role="tab">This Week</button>
+  </nav>
+
+  <!-- ── BRING IT ── -->
+  <main id="tab-bring">
+    <div class="card">
+      <div class="eyebrow">What are you carrying?</div>
+      <div class="rule"></div>
+      <textarea id="situation" rows="5" placeholder="Write it plainly — a decision you're facing, a struggle, a fear, a relationship. The Word has an answer, and it ends at the Cross."></textarea>
+      <div style="margin-top:14px; display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+        <button class="btn" id="bringBtn">Bring It to the Word</button>
+        <span class="muted" id="bringStatus"></span>
+      </div>
+    </div>
+    <div id="guidanceOut"></div>
+    <div id="offlineOut"></div>
+  </main>
+
+  <!-- ── BIBLE READER ── -->
+  <main id="tab-bible" hidden>
+    <div class="card">
+      <div class="eyebrow">The Holy Bible — King James Version</div>
+      <div class="rule"></div>
+      <div class="crumb" id="bibleCrumb"></div>
+      <div id="bibleView"><p class="muted">Loading the Scriptures…</p></div>
+    </div>
+  </main>
+
+  <!-- ── WEEKLY ── -->
+  <main id="tab-weekly" hidden>
+    <div id="weeklyOut">
+      <div class="card" style="text-align:center;">
+        <div style="font-size:28px;color:var(--gold);">†</div>
+        <p class="muted">Loading this week&rsquo;s verse…</p>
+      </div>
+    </div>
+    <div class="card">
+      <div class="eyebrow">Set This Week&rsquo;s Verse</div>
+      <div class="rule"></div>
+      <p class="muted" style="margin-top:0;">Optional: name a theme or passage the group is walking through. The verse is shared — the whole group sees the same one.</p>
+      <input type="text" id="themeInput" placeholder="e.g., perseverance in trials, Hebrews, forgiveness…">
+      <div style="margin-top:12px; display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+        <button class="btn" id="weeklyBtn">Set the Verse</button>
+        <span class="muted" id="weeklyStatus"></span>
+      </div>
+    </div>
+  </main>
+
+  <div class="install-tip" id="installTip"></div>
+  <div class="footer">
+    Scripture is the final authority. This tool points you to the Word and to your people —
+    it never replaces your pastor, your church, or wise counsel (Proverbs 11:14).
+  </div>
+</div>
+
+<script>
+// ─── State ──────────────────────────────────────────────────────
+let KJV = null, TOPICS = null;
+let bibleNav = { book: null, chapter: null };
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
+// ─── Offline awareness ──────────────────────────────────────────
+function setOnlineState() { document.body.classList.toggle("offline", !navigator.onLine); }
+window.addEventListener("online", setOnlineState);
+window.addEventListener("offline", setOnlineState);
+setOnlineState();
+
+// ─── Load the Word ──────────────────────────────────────────────
+async function loadData() {
+  try {
+    const [k, t] = await Promise.all([
+      fetch("kjv.json").then(r => r.json()),
+      fetch("topics.json").then(r => r.json()),
+    ]);
+    KJV = k; TOPICS = t;
+    renderBooks();
+  } catch (e) {
+    $("bibleView").innerHTML = '<p class="muted">Could not load the Bible data. Reload once while online and it will be saved to your device.</p>';
+  }
+}
+
+// ─── Tabs ───────────────────────────────────────────────────────
+document.querySelectorAll(".tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(b => b.classList.remove("on"));
+    btn.classList.add("on");
+    ["bring","bible","weekly"].forEach(t => $("tab-"+t).hidden = (t !== btn.dataset.tab));
+    if (btn.dataset.tab === "weekly") loadWeekly();
+  });
+});
+
+// ─── Verse resolution from bundled KJV ──────────────────────────
+function kjvText(ref) { // ref = [bookIdx, ch, v1, v2]
+  const [bi, ch, v1, v2] = ref;
+  const verses = KJV[bi].c[ch-1].slice(v1-1, v2);
+  return verses.join(" ");
+}
+function refLabel(ref) {
+  const [bi, ch, v1, v2] = ref;
+  return KJV[bi].n + " " + ch + ":" + v1 + (v2 > v1 ? "-" + v2 : "");
+}
+
+// ─── BRING IT ───────────────────────────────────────────────────
+$("bringBtn").addEventListener("click", handleBring);
+
+async function handleBring() {
+  const text = $("situation").value.trim();
+  if (!text) return;
+  $("guidanceOut").innerHTML = "";
+  $("offlineOut").innerHTML = "";
+  $("bringBtn").disabled = true;
+  $("bringStatus").innerHTML = '<span class="spin">Acts 17:11 — searching the Scriptures…</span>';
+
+  if (navigator.onLine) {
+    try {
+      const res = await fetch("/api/guidance", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ situation: text }),
+      });
+      const g = await res.json();
+      if (!res.ok || g.error) throw new Error(g.error || "failed");
+      renderGuidance(g);
+      $("bringBtn").disabled = false;
+      $("bringStatus").textContent = "";
+      return;
+    } catch (e) { /* fall through to offline mode */ }
+  }
+  renderOfflineGuidance(text);
+  $("bringBtn").disabled = false;
+  $("bringStatus").textContent = "";
+}
+
+function section(label, ruleClass, inner) {
+  return '<div class="section"><div class="eyebrow" style="' + eyebrowColor(ruleClass) + '">' + label +
+    '</div><div class="rule ' + ruleClass + '"></div>' + inner + "</div>";
+}
+function eyebrowColor(cls) {
+  if (cls === "red") return "color:var(--red);";
+  if (cls === "green") return "color:var(--green);";
+  if (cls === "navy") return "color:var(--navy2);";
+  if (cls === "amber") return "color:var(--amber);";
+  return "";
+}
+function verseHTML(text, ref, red) {
+  return '<div style="margin:6px 0 2px;"><span class="verse' + (red ? " red" : "") + '">&ldquo;' +
+    esc(text) + '&rdquo;</span> <span class="ref">— ' + esc(ref) + "</span></div>";
+}
+
+function renderGuidance(g) {
+  let h = '<div class="card">';
+  h += "<h2 style='margin:0;font-size:22px;'>" + esc(g.topic) + "</h2>";
+
+  h += section("Anchor Verse", "",
+    verseHTML(g.anchor.text, g.anchor.ref) + "<p>" + esc(g.anchor.why) + "</p>");
+
+  h += section("Framework — " + esc(g.framework.name), "navy", "<p>" + esc(g.framework.explanation) + "</p>");
+
+  if (g.originalLanguage) {
+    const o = g.originalLanguage;
+    h += section("In the " + esc(o.language), "navy",
+      "<p><strong style='font-size:17px;'>" + esc(o.word) + "</strong> (<em>" + esc(o.translit) + "</em>) — " + esc(o.meaning) + "</p>");
+  }
+
+  h += section("Supporting Scriptures", "",
+    (g.supporting || []).map(s =>
+      '<div style="margin-bottom:14px;">' + verseHTML(s.text, s.ref) +
+      '<div class="apply">Application: ' + esc(s.application) + "</div></div>"
+    ).join(""));
+
+  h += section("Warnings from Scripture", "amber",
+    (g.warnings || []).map(w =>
+      "<p><strong>" + esc(w.pitfall) + ":</strong> " + esc(w.explanation) +
+      ' <span class="ref">(' + esc(w.ref) + ")</span></p>"
+    ).join(""));
+
+  h += section("Action Steps This Week", "navy",
+    (g.actions || []).map((a, i) =>
+      '<p><span class="qnum">' + (i+1) + ".</span> " + esc(a.step) +
+      ' <span class="ref">(' + esc(a.ref) + ")</span></p>"
+    ).join(""));
+
+  h += section("† The Cross Speaks to This", "red", "<p style='color:var(--red);'>" + esc(g.cross) + "</p>");
+  h += section("If You've Never Trusted Him", "green", "<p style='color:var(--green);'>" + esc(g.gospel) + "</p>");
+  h += section("A Prayer to Begin", "", "<p><em>" + esc(g.prayer) + "</em></p>");
+
+  // Rally the brothers
+  const heavy = !!g.heavy;
+  h += '<div class="' + (heavy ? "heavy-box" : "calm-box") + '">';
+  h += '<div class="eyebrow" style="' + (heavy ? "color:var(--red);" : "") + '">' +
+       (heavy ? "Don't Carry This Alone" : "Rally the Brothers") + "</div>";
+  h += "<p style='font-size:14px;'>" + (heavy
+    ? "This is heavy — and Scripture says two are better than one (Ecclesiastes 4:9-10). Send this to your group right now, and tell a pastor or trusted believer today."
+    : "&ldquo;Bear one another's burdens, and so fulfill the law of Christ&rdquo; (Galatians 6:2). Edit the message and send it to your people.") + "</p>";
+  h += '<textarea id="smsText" rows="3">' + esc(g.groupText || "") + "</textarea>";
+  h += '<div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;">' +
+       '<a class="btn" id="smsLink" href="#">Open Group Text</a>' +
+       '<button class="btn ghost" id="copyBtn">Copy Message</button></div>';
+  h += "</div></div>";
+
+  $("guidanceOut").innerHTML = h;
+  const upd = () => $("smsLink").href = "sms:?&body=" + encodeURIComponent($("smsText").value);
+  $("smsText").addEventListener("input", upd); upd();
+  $("copyBtn").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText($("smsText").value); } catch {}
+    $("copyBtn").textContent = "Copied ✓";
+    setTimeout(() => $("copyBtn").textContent = "Copy Message", 2000);
+  });
+}
+
+// ─── OFFLINE topical mode ───────────────────────────────────────
+function renderOfflineGuidance(text) {
+  if (!TOPICS || !KJV) {
+    $("offlineOut").innerHTML = '<div class="card"><p class="muted">The Bible data hasn\'t been saved to this device yet. Connect once and reload.</p></div>';
+    return;
+  }
+  const low = text.toLowerCase();
+  const scored = TOPICS.map(t => ({
+    t, score: t.k.reduce((n, kw) => n + (low.includes(kw) ? (kw.length > 5 ? 2 : 1) : 0), 0)
+  })).filter(x => x.score > 0).sort((a, b) => b.score - a.score).slice(0, 2);
+
+  let h = '<div class="card">';
+  h += '<div class="eyebrow">Offline — Pointed to the Word</div><div class="rule"></div>';
+  if (!scored.length) {
+    h += "<p>No exact match for what you wrote — but the Word is never out of reach. Start here:</p>";
+    scored.push({ t: TOPICS.find(t => t.t === "Trusting God") });
+  } else {
+    h += "<p>You're offline, so here is where the Scriptures point for what you're carrying. Read the full chapters in <strong>The Word</strong> tab — it works without any signal.</p>";
+  }
+  for (const { t } of scored) {
+    h += '<div class="section"><div class="eyebrow" style="color:var(--navy2);">' + esc(t.t) + '</div><div class="rule navy"></div>';
+    for (const ref of t.refs) {
+      h += '<div style="margin-bottom:12px;">' + verseHTML(kjvText(ref), refLabel(ref) + " (KJV)") +
+        '<div class="apply"><a style="color:var(--navy2);cursor:pointer;text-decoration:underline;" onclick="openChapter(' +
+        ref[0] + "," + ref[1] + ')">Read ' + esc(KJV[ref[0]].n) + " " + ref[1] + " →</a></div></div>";
+    }
+    h += "</div>";
+  }
+  h += section("† It Still Lands at the Cross", "red",
+    "<p style='color:var(--red);'>Whatever you brought here, the answer was purchased at the Cross — Christ crucified in your place, His blood covering your sin, and an empty tomb proving the debt is paid (1 Corinthians 15:3-4). He is not far from you, even offline.</p>");
+
+  h += '<div class="calm-box"><div class="eyebrow">Rally the Brothers</div>' +
+    "<p style='font-size:14px;'>&ldquo;Bear one another's burdens&rdquo; (Galatians 6:2). Texting still works without data in most cases — reach out.</p>" +
+    '<a class="btn" href="sms:?&body=' + encodeURIComponent("Hey brothers — I'm carrying something and I need prayer. Can we talk this week? \"Bear one another's burdens, and so fulfill the law of Christ\" (Gal 6:2)") + '">Open Group Text</a></div>';
+  h += "</div>";
+  $("offlineOut").innerHTML = h;
+}
+
+// ─── BIBLE READER ───────────────────────────────────────────────
+function renderBooks() {
+  bibleNav = { book: null, chapter: null };
+  $("bibleCrumb").innerHTML = "";
+  let h = '<div class="eyebrow" style="color:var(--navy2);">Old Testament</div><div class="rule navy"></div><div class="grid">';
+  KJV.forEach((b, i) => {
+    if (i === 39) h += '</div><div class="eyebrow" style="color:var(--navy2);margin-top:20px;">New Testament</div><div class="rule navy"></div><div class="grid">';
+    h += '<button class="cell" onclick="openBook(' + i + ')">' + esc(b.n) + "</button>";
+  });
+  h += "</div>";
+  $("bibleView").innerHTML = h;
+}
+function openBook(i) {
+  bibleNav = { book: i, chapter: null };
+  $("bibleCrumb").innerHTML = '<a onclick="renderBooks()">Books</a> › <strong>' + esc(KJV[i].n) + "</strong>";
+  let h = '<div class="grid ch">';
+  KJV[i].c.forEach((_, ci) => {
+    h += '<button class="cell" onclick="openChapter(' + i + "," + (ci+1) + ')">' + (ci+1) + "</button>";
+  });
+  h += "</div>";
+  $("bibleView").innerHTML = h;
+}
+function openChapter(bi, ch) {
+  // switch to Bible tab if called from offline guidance
+  document.querySelectorAll(".tab").forEach(b => b.classList.toggle("on", b.dataset.tab === "bible"));
+  ["bring","bible","weekly"].forEach(t => $("tab-"+t).hidden = (t !== "bible"));
+  bibleNav = { book: bi, chapter: ch };
+  const book = KJV[bi];
+  $("bibleCrumb").innerHTML = '<a onclick="renderBooks()">Books</a> › <a onclick="openBook(' + bi + ')">' +
+    esc(book.n) + "</a> › <strong>Chapter " + ch + "</strong>";
+  let h = "";
+  book.c[ch-1].forEach((v, vi) => {
+    h += '<p class="bible-verse"><span class="vnum">' + (vi+1) + "</span>" + esc(v) + "</p>";
+  });
+  const prev = ch > 1 ? '<button class="btn ghost" onclick="openChapter(' + bi + "," + (ch-1) + ')">← Ch ' + (ch-1) + "</button>" : "";
+  const next = ch < book.c.length ? '<button class="btn ghost" onclick="openChapter(' + bi + "," + (ch+1) + ')">Ch ' + (ch+1) + " →</button>" : "";
+  h += '<div style="display:flex;gap:10px;justify-content:space-between;margin-top:20px;">' + prev + "<span></span>" + next + "</div>";
+  $("bibleView").innerHTML = h;
+  window.scrollTo({ top: 0 });
+}
+
+// ─── WEEKLY VERSE ───────────────────────────────────────────────
+let weeklyLoaded = false;
+async function loadWeekly(force) {
+  if (weeklyLoaded && !force) return;
+  const cached = localStorage.getItem("jb-weekly");
+  if (cached) renderWeekly(JSON.parse(cached));
+  if (!navigator.onLine) { weeklyLoaded = true; if (!cached) renderWeekly(null, true); return; }
+  try {
+    const res = await fetch("/api/weekly");
+    const v = await res.json();
+    if (v && !v.error) {
+      localStorage.setItem("jb-weekly", JSON.stringify(v));
+      renderWeekly(v);
+    } else if (!cached) renderWeekly(null);
+  } catch { if (!cached) renderWeekly(null, true); }
+  weeklyLoaded = true;
+}
+
+function renderWeekly(v, offline) {
+  if (!v) {
+    $("weeklyOut").innerHTML = '<div class="card" style="text-align:center;"><div style="font-size:28px;color:var(--gold);">†</div><p class="muted">' +
+      (offline ? "You're offline and no verse has been saved yet. Connect once and it will be kept on your device."
+               : "No verse is set yet. Set the first rally verse below and the whole group will see it.") + "</p></div>";
+    return;
+  }
+  const week = v.setAt ? new Date(v.setAt).toDateString() : "";
+  let h = '<div class="card">';
+  h += '<div class="eyebrow">This Week&rsquo;s Rally Verse' + (week ? " — set " + esc(week) : "") + '</div><div class="rule"></div>';
+  h += '<div class="weekly-text">&ldquo;' + esc(v.text) + '&rdquo;</div>';
+  h += '<div class="ref" style="font-size:16px;">— ' + esc(v.ref) + " (NKJV)</div>";
+  h += "<p style='font-weight:700;margin-top:16px;'>" + esc(v.rally) + "</p>";
+  h += section("Talk It Through", "navy",
+    (v.questions || []).map((q, i) => '<p><span class="qnum">Q' + (i+1) + '.</span> <em style="color:var(--gray);">' + esc(q) + "</em></p>").join(""));
+  h += section("† It Lands at the Cross", "red", "<p style='color:var(--red);'>" + esc(v.crossLine) + "</p>");
+  const sms = 'This week\'s verse: "' + v.text + '" — ' + v.ref + " (NKJV). " + v.rally;
+  h += '<div style="margin-top:22px;"><a class="btn" href="sms:?&body=' + encodeURIComponent(sms) + '">Text It to the Group</a></div>';
+  h += "</div>";
+  $("weeklyOut").innerHTML = h;
+}
+
+async function postWeekly(theme, passcode) {
+  const headers = { "Content-Type": "application/json" };
+  if (passcode) headers["x-weekly-passcode"] = passcode;
+  const res = await fetch("/api/weekly", { method: "POST", headers, body: JSON.stringify({ theme }) });
+  const v = await res.json();
+  if (res.status === 401) { const e = new Error(v.error || "unauthorized"); e.code = 401; throw e; }
+  if (!res.ok || v.error) throw new Error(v.error || "failed");
+  return v;
+}
+
+$("weeklyBtn").addEventListener("click", async () => {
+  if (!navigator.onLine) { $("weeklyStatus").textContent = "Setting a new verse needs a connection."; return; }
+  $("weeklyBtn").disabled = true;
+  $("weeklyStatus").innerHTML = '<span class="spin">Choosing the verse…</span>';
+  const theme = $("themeInput").value.trim();
+  let passcode = localStorage.getItem("jb-weekly-passcode") || "";
+  try {
+    let v;
+    try {
+      v = await postWeekly(theme, passcode);
+    } catch (e) {
+      if (e.code === 401) {
+        passcode = prompt("This group's weekly verse is passcode-protected. Enter the passcode:") || "";
+        v = await postWeekly(theme, passcode);
+        localStorage.setItem("jb-weekly-passcode", passcode);
+      } else {
+        throw e;
+      }
+    }
+    localStorage.setItem("jb-weekly", JSON.stringify(v));
+    renderWeekly(v);
+    $("themeInput").value = "";
+    $("weeklyStatus").textContent = "";
+  } catch (e) {
+    $("weeklyStatus").textContent = e.code === 401 ? "Incorrect passcode." : "Couldn't set the verse — try again.";
+  }
+  $("weeklyBtn").disabled = false;
+});
+
+// ─── Install prompt ─────────────────────────────────────────────
+let deferredPrompt = null;
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault(); deferredPrompt = e;
+  $("installTip").innerHTML = '<button class="btn ghost" id="installBtn">† Install Jesus Buddy on this device</button>';
+  $("installBtn").addEventListener("click", () => { deferredPrompt.prompt(); deferredPrompt = null; $("installTip").innerHTML = ""; });
+});
+if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !window.navigator.standalone) {
+  $("installTip").textContent = "On iPhone: tap Share, then \u201CAdd to Home Screen\u201D to install Jesus Buddy.";
+}
+
+// ─── Service worker ─────────────────────────────────────────────
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+
+loadData();
+</script>
+</body>
+</html>
